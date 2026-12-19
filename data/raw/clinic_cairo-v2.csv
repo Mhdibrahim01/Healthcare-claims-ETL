@@ -1,0 +1,21 @@
+claim_id,patient_id,patient_name,test_code,cost,date
+CLM-101,P001,  ahmed   hassan ,cbc,250.00,2026-12-15
+CLM-102,P002,sara mahmoud,MRI_BRAIN,3200.00,2026-12-15
+CLM-103,P001,Ahmed Hassan,CBC,250.00,2026-12-15
+CLM-104,P003,omar khaled,xray_chest,abc,2026-12-15
+CLM-105,P099,mona ali,CBC,250.00,2026-12-15
+CLM-106,P004,tarek  nabil,VIT_D,600.00,2026-12-16
+CLM-107,P001,ahmed hassan,lipid,350.00,2026-12-16
+CLM-108,P002,  SARA mahmoud ,vit_d,580.00,2026-12-16
+CLM-109,P003,OMAR khaled,cbc,250.00,2026-12-16
+CLM-110,P004,tarek nabil,xray_chest,450.00,2026-12-16
+CLM-111,P006,layla  samir,hba1c,300.00,2026-12-17
+CLM-112,P005,nour eldin,cbc,250.00,2026-12-17
+CLM-113,P001,Ahmed Hassan,mri_knee,2400.00,2026-12-17
+CLM-114,P002,sara mahmoud,thyroid,-120.00,2026-12-17
+CLM-115,P003,omar khaled,cbc,250.00,2026-12-16
+CLM-116,P004,Tarek  Nabil,ecg,400.00,2026-12-17
+CLM-117,P006,layla samir,vit_d,600.00,2026-12-17
+CLM-118,P088,karim adel,ct_scan,1900.00,2026-12-17
+CLM-119,P002,sara mahmoud,ultrasound,800.00,2026-12-17
+CLM-120,P001,ahmed hassan,xray_spine,N/A,2026-12-17

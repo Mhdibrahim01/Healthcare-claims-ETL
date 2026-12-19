@@ -1,0 +1,22 @@
+{
+  "total_approved": 23,
+  "total_rejected": 17,
+  "unique_patients_served": 5,
+  "unique_tests_performed": [
+    "CBC",
+    "ECG",
+    "HBA1C",
+    "LIPID",
+    "MRI_KNEE",
+    "THYROID",
+    "ULTRASOUND",
+    "URINE_ANALYSIS",
+    "VIT_D",
+    "XRAY_CHEST"
+  ],
+  "insurer_payout_by_clinic": {
+    "Cairo": 5615.0,
+    "Fayoum": 4118.0
+  },
+  "total_insurer_payout": 9733.0
+}

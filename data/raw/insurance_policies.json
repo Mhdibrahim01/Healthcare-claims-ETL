@@ -1,0 +1,42 @@
+{
+  "insurer": "NileCare Health Insurance",
+  "effective_date": "2026-12-01",
+  "coverage_rates": {
+    "GOLD": 0.9,
+    "SILVER": 0.75,
+    "BASIC": 0.5
+  },
+  "max_claim_limit": 3000.0,
+  "policies": [
+    {
+      "patient_id": "P001",
+      "tier": "GOLD",
+      "active": true
+    },
+    {
+      "patient_id": "P002",
+      "tier": "SILVER",
+      "active": true
+    },
+    {
+      "patient_id": "P003",
+      "tier": "BASIC",
+      "active": true
+    },
+    {
+      "patient_id": "P004",
+      "tier": "GOLD",
+      "active": true
+    },
+    {
+      "patient_id": "P005",
+      "tier": "SILVER",
+      "active": false
+    },
+    {
+      "patient_id": "P006",
+      "tier": "BASIC",
+      "active": true
+    }
+  ]
+}

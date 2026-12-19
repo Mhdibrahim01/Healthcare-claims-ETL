@@ -1,0 +1,21 @@
+claim_id,patient_id,patient_name,test_code,cost,date
+CLM-201,P002,  SARA  mahmoud,cbc,240.00,2026-12-16
+CLM-202,P005,nour eldin,CT_SCAN,1800.00,2026-12-16
+CLM-203,P004,Tarek Nabil,LIPID,-50.00,2026-12-16
+CLM-204,P006,layla samir,mri_knee,2500.00,2026-12-16
+CLM-205,P006,Layla Samir,CBC,240.00,2026-12-16
+CLM-206,P001,ahmed  hassan,vit_d,550.00,2026-12-16
+CLM-207,P003,omar  khaled,hba1c,280.00,2026-12-16
+CLM-208,P004,tarek nabil,cbc,240.00,2026-12-17
+CLM-209,P002,sara mahmoud,ecg,380.00,2026-12-17
+CLM-210,P006,layla samir,mri_knee,2500.00,2026-12-16
+CLM-211,P001,Ahmed Hassan,ct_chest,3100.00,2026-12-17
+CLM-212,P003,OMAR khaled,thyroid,420.00,2026-12-17
+CLM-213,P077,hana youssef,cbc,240.00,2026-12-17
+CLM-214,P004,tarek nabil,ultrasound,750.00,2026-12-17
+CLM-215,P002,sara mahmoud,xray_chest,0.00,2026-12-17
+CLM-216,P006,  LAYLA samir ,lipid,320.00,2026-12-17
+CLM-217,P001,ahmed hassan,urine_analysis,150.00,2026-12-17
+CLM-218,P003,omar khaled,vit_d,bad_val,2026-12-17
+CLM-219,P005,Nour Eldin,ecg,380.00,2026-12-17
+CLM-220,P004,tarek nabil,hba1c,280.00,2026-12-17

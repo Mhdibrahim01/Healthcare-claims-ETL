@@ -1,0 +1,18 @@
+claim_id,clinic,reason
+CLM-102,Cairo,exceeds max limit 3000.0
+CLM-103,Cairo,duplicate claim for same test and date
+CLM-104,Cairo,invalid or non-positive cost
+CLM-105,Cairo,uninsured or inactive policy
+CLM-112,Cairo,uninsured or inactive policy
+CLM-114,Cairo,invalid or non-positive cost
+CLM-115,Cairo,duplicate claim for same test and date
+CLM-118,Cairo,uninsured or inactive policy
+CLM-120,Cairo,invalid or non-positive cost
+CLM-202,Fayoum,uninsured or inactive policy
+CLM-203,Fayoum,invalid or non-positive cost
+CLM-210,Fayoum,duplicate claim for same test and date
+CLM-211,Fayoum,exceeds max limit 3000.0
+CLM-213,Fayoum,uninsured or inactive policy
+CLM-215,Fayoum,invalid or non-positive cost
+CLM-218,Fayoum,invalid or non-positive cost
+CLM-219,Fayoum,uninsured or inactive policy
