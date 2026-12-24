@@ -4,16 +4,53 @@ import json
 import re
 from collections import defaultdict
 def clean_name(raw_name:str)->str|None:
+    """
+    Clean and standardize a person's name.
+
+    Removes leading, trailing, and extra whitespace, then capitalizes
+    the first letter of each word.
+
+    Args:
+        raw_name (str): The raw name to be cleaned.
+
+    Returns:
+        str | None: The cleaned name, or None if the input is empty.
+    """
     if raw_name:
           return " ".join(raw_name.split()).title()
     return None
 
 def clean_code(raw_code:str)-> str:
+    """
+    Clean and standardize a test code.
+
+    Removes leading and trailing whitespace and converts the code
+    to uppercase.
+
+    Args:
+        raw_code (str): The raw test code.
+
+    Returns:
+        str: The cleaned test code, or None if the input is empty.
+    """
     if raw_code:
         return raw_code.strip().upper() 
     return None
 
 def parse_positive_cost(raw_cost:str)-> float:
+    """
+    Convert a raw cost into a positive floating-point number.
+
+    Attempts to convert the input to a float and validates that
+    the resulting value is greater than zero.
+
+    Args:
+        raw_cost (str): The raw cost value.
+
+    Returns:
+        float | None: The parsed cost if valid and positive;
+                      otherwise, None.
+    """
     try:
        cost=float(raw_cost)
     except (ValueError,TypeError):
@@ -23,6 +60,27 @@ def parse_positive_cost(raw_cost:str)-> float:
     return cost
 
 def load_policies(json_path:Path):
+    """
+    Load insurance policies and coverage configurations from a JSON file.
+
+    Extracts active patient policies, insurance coverage rates,
+    and the maximum allowed claim limit.
+
+    Args:
+        json_path (Path): Path to the insurance policies JSON file.
+
+    Returns:
+        tuple: A tuple containing:
+            - active_tiers (dict): Mapping of patient IDs to their
+              active insurance tiers.
+            - coverage_rates (dict): Mapping of insurance tiers
+              to their coverage rates.
+            - max_limit (float): Maximum allowed claim cost.
+
+    Raises:
+        FileNotFoundError: If the JSON file does not exist.
+        ValueError: If the file contains invalid JSON.
+    """
     try:
         with json_path.open(encoding='utf-8') as f:
                 data=json.load(f)
@@ -40,6 +98,22 @@ def load_policies(json_path:Path):
     return active_tiers,coverage_rates,max_limit
 
 def extract_claims(raw_path:Path):
+    """
+    Extract insurance claims from all CSV files in a directory.
+
+    Reads each CSV file, identifies its clinic from the filename,
+    and adds the clinic name to every extracted claim record.
+
+    Args:
+        raw_path (Path): Directory containing the raw claims CSV files.
+
+    Returns:
+        list: A list of dictionaries, where each dictionary
+              represents an extracted insurance claim.
+
+    Raises:
+        FileNotFoundError: If the specified directory cannot be accessed.
+    """
     data=[]
     try:
         for file in raw_path.glob("*.csv"):
@@ -53,6 +127,28 @@ def extract_claims(raw_path:Path):
         raise FileNotFoundError(f'File Not Found {raw_path}') from e
     return data
 def transform_claims(raw_rows,active_tiers, coverage_rates,max_limit):
+    """
+    Validate, deduplicate, and transform raw insurance claims.
+
+    Rejects claims with inactive or missing insurance policies,
+    invalid costs, costs exceeding the maximum claim limit,
+    or duplicate tests for the same patient on the same date.
+
+    For approved claims, calculates the insurer's and patient's
+    respective payment amounts based on the patient's coverage tier.
+
+    Args:
+        raw_rows (list): List of raw claim records.
+        active_tiers (dict): Mapping of patient IDs to active insurance tiers.
+        coverage_rates (dict): Mapping of insurance tiers to coverage rates.
+        max_limit (float): Maximum allowed claim cost.
+
+    Returns:
+        tuple: A tuple containing:
+            - approved (list): List of validated and transformed claims.
+            - rejected (list): List of rejected claims, each containing
+              the claim ID, clinic name, and rejection reason.
+    """
     approved,rejected=[],[]
     seen=set()
     for p in raw_rows:
@@ -81,6 +177,26 @@ def transform_claims(raw_rows,active_tiers, coverage_rates,max_limit):
 
     return approved,rejected
 def load_outputs(approved,rejected, out_dir: Path):
+    """
+    Generate ETL output files and calculate summary statistics.
+
+    Calculates approved and rejected claim counts, unique patients served,
+    unique tests performed, and insurer payouts by clinic.
+
+    Saves the results into three output files:
+        - approved_claims.csv
+        - rejected_claims.csv
+        - clinic_summary.json
+
+    Args:
+        approved (list): List of approved and transformed claims.
+        rejected (list): List of rejected claims with their reasons.
+        out_dir (Path): Directory where the output files will be saved.
+
+    Returns:
+        dict: A summary containing claim statistics and insurer payout
+              information.
+    """
     total_approved=len(approved)
     total_rejected=len(rejected)
     unique_patients_served=len({row['patient_id'] for row in approved})
@@ -115,6 +231,19 @@ def load_outputs(approved,rejected, out_dir: Path):
         json.dump(summary,f,indent=2)
     return summary
 def run_pipeline(base_dir: Path):
+    """
+    Execute the complete insurance claims ETL pipeline.
+
+    Loads insurance policies, extracts raw claims, transforms and
+    validates the claims, and generates the final output files.
+
+    Args:
+        base_dir (Path): Root directory of the ETL project.
+                         Expected to contain a data/raw directory.
+
+    Returns:
+        dict: Summary statistics generated by the output loading step.
+    """
     raw_path = base_dir / 'data' / 'raw'
     json_path = raw_path / 'insurance_policies.json'
     output_path = base_dir / 'output'
@@ -123,6 +252,12 @@ def run_pipeline(base_dir: Path):
     approved, rejected = transform_claims(data, active_tiers, coverage_rates, max_limit)
     return load_outputs(approved, rejected, output_path)
 def main():
+    """
+    Entry point of the application.
+
+    Executes the insurance claims ETL pipeline using the current
+    working directory as the project root.
+    """
     run_pipeline(Path("."))
 if __name__ == "__main__":
     main()
